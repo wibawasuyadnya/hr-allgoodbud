@@ -14,10 +14,10 @@ export default async function Layout({
     children,
     type
 }: LayoutType) {
-    // const session: SessionData = await getSessionUser();
+    const session: SessionData = await getSessionUser();
     return (
         <Fragment>
-            <div className={`mx-0 pb-5`}>
+            <div className={`w-screen h-screen`}>
                 <main>{children}</main>
             </div>
         </Fragment>

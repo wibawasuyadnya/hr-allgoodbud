@@ -44,3 +44,19 @@ export type User = {
   last_name?: string;
   access_token?: string;
 };
+
+
+export type LoginResponse = {
+  message?: string;
+  data: {
+    id?: string;
+    first_name?: string;
+    last_name?: string;
+    email?: string;
+    username?: string;
+    point: string | number;
+    ranking: string;
+    profile_picture_url: string;
+  };
+  access_token?: string;
+};
