@@ -1,9 +1,6 @@
 export type DataPayload = {
   email?: string;
   password?: string;
-  username?: string;
-  last_name?: string;
-  first_name?: string;
   password_confirmation?: string;
 };
 
@@ -38,24 +35,21 @@ export type RequestType = {
 };
 
 export type User = {
+  id?: string;
   email?: string;
-  username?: string;
-  first_name?: string;
-  last_name?: string;
+  role?: string;
+  full_name?: string;
+  profile_picture?: string;
   access_token?: string;
 };
-
 
 export type LoginResponse = {
   message?: string;
   data: {
     id?: string;
-    first_name?: string;
-    last_name?: string;
+    role?: string;
+    full_name?: string;
     email?: string;
-    username?: string;
-    point: string | number;
-    ranking: string;
     profile_picture_url: string;
   };
   access_token?: string;

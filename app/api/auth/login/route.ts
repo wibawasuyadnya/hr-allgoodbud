@@ -5,7 +5,7 @@ import { DateTime } from "luxon";
 
 const helper = async (request: Request) => {
   try {
-    const { username, first_name, last_name, email, access_token } =
+    const { full_name, role, profile_picture, email, access_token } =
       await request.json();
 
     // Get Server time utc-6
@@ -15,11 +15,11 @@ const helper = async (request: Request) => {
 
     await setSession(request, response, {
       user: {
-        username,
-        first_name,
-        last_name,
+        role,
+        full_name,
         email,
         access_token,
+        profile_picture,
       },
       isLoggedIn: true,
       timerStartTime: now.toMillis(),

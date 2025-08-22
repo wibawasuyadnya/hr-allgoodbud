@@ -1,10 +1,7 @@
-"use client";
-import { SessionData } from "@/types/type";
+// app/page.tsx
+import { redirect } from "next/navigation";
 
-interface PageProps {
-    session: SessionData;
-}
-
-export default function Section({ session }: PageProps) {
-    return;
+export default async function Home() {
+redirect("/dashboard"); 
+return null; // This is just to satisfy the return type, as redirect does not return a component.   
 }

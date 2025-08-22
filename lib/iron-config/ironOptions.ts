@@ -11,7 +11,7 @@ export async function getIronOptions(): Promise<SessionOptions> {
 
   return {
     password: ironSessionPassword,
-    cookieName: "boilerplate_App",
+    cookieName: "HRMS_App",
     cookieOptions: {
       secure: process.env.NEXT_PUBLIC_APP_ENV === "prod", 
     },

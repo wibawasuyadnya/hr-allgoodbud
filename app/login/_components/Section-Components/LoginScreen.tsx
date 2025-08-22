@@ -10,7 +10,7 @@ import React, { useState, Fragment } from "react";
 const LoginScreen = () => {
     const router = useRouter();
     const [formData, setFormData] = useState({
-        username: '',
+        email: '',
         password: '',
     });
     const [loading, setLoading] = useState(false);
@@ -29,11 +29,11 @@ const LoginScreen = () => {
         e.preventDefault();
         setLoading(true);
         const body = {
-            username: formData.username.toLowerCase(),
+            email: formData.email.toLowerCase(),
             password: formData.password,
         };
         try {
-            const headers = await getHeader({ data: body, timestamp: Date.now() });
+            const headers = await getHeader({});
             const response = await api<LoginResponse>({
                 endpoint: '/api/auth/login',
                 method: 'POST',
@@ -41,10 +41,10 @@ const LoginScreen = () => {
             });
 
             await useUser({
-                username: response.data.username,
-                first_name: response.data.first_name,
-                last_name: response.data.last_name,
+                role: response.data.role,
+                full_name: response.data.full_name,
                 email: response.data.email,
+                profile_picture: response.data.profile_picture_url,
                 access_token: response.access_token!,
             });
 
@@ -58,7 +58,7 @@ const LoginScreen = () => {
     };
 
     // Determine if the form is valid (both fields are filled)
-    const isFormValid = formData.username.trim() !== '' && formData.password.trim() !== '';
+    const isFormValid = formData.email.trim() !== '' && formData.password.trim() !== '';
 
     return (
         <Fragment>
@@ -68,14 +68,14 @@ const LoginScreen = () => {
                     <h4 className="text-md font-normal mb-6 text-start">please enter your details to log in</h4>
                     <form onSubmit={handleSubmit} className="w-full space-y-4">
                         <div>
-                            <label className="block text-sm font-medium mb-1" htmlFor="username">
-                                Username/Email
+                            <label className="block text-sm font-medium mb-1" htmlFor="email">
+                                Email
                             </label>
                             <input
-                                id="username"
+                                id="email"
                                 type="text"
-                                name="username"
-                                value={formData.username}
+                                name="email"
+                                value={formData.email}
                                 onChange={handleInputChange}
                                 className="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white"
                                 required

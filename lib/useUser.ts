@@ -5,9 +5,9 @@ import fetcher from "./fetchJson";
 interface UseUserProps {
   redirectTo?: string;
   redirectIfFound?: boolean;
-  username?: string;
-  first_name?: string;
-  last_name?: string;
+  role?: string;
+  full_name?: string;
+  profile_picture?: string;
   email?: string;
   access_token?: string;
 }
@@ -15,9 +15,9 @@ interface UseUserProps {
 export async function useUser({
   redirectTo = "",
   redirectIfFound = false,
-  username,
-  first_name,
-  last_name,
+  role,
+  full_name,
+  profile_picture,
   email,
   access_token,
 }: UseUserProps = {}) {
@@ -32,9 +32,9 @@ export async function useUser({
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      username,
-      first_name,
-      last_name,
+      role,
+      full_name,
+      profile_picture,
       email,
       access_token,
     }),

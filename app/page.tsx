@@ -1,15 +1,14 @@
-"use server";
+// app/dashboard/page.tsx
 import Layout from "@/components/Layout";
 import { SessionData } from "@/types/type";
-import Section from "@/app/_components/Section";
 import { getSessionUser } from "@/lib/getUserSession";
+import Section from "./_components/Section";
 
-export default async function Home() {
-  const session: SessionData = await getSessionUser();
+export default async function DashboardPage() {
   return (
-    <div className="w-full h-full snap-y snap-mandatory ">
+    <div className="w-full h-full snap-y snap-mandatory">
       <Layout type="mainpage">
-        <Section session={session} />
+        <Section/>
       </Layout>
     </div>
   );
